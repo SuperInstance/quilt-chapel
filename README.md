@@ -2,6 +2,8 @@
 
 > **Quilt as a distributed cell engine.** Chapel is the language Cray built for the exascale era — a language that wants you to *think* about locales the way C wants you to think about pointers. When you express the Quilt cell model in Chapel, the cells stop being nodes in a graph and become *locales on a machine*. The reactive engine walks locales, not cells.
 
+> **Status:** this repo is a design essay. There is no Chapel code here yet, only the sketches below, and they have not been compiled or run. For Quilt code that runs today, see [quilt](https://github.com/SuperInstance/quilt).
+
 <p align="center">
   <img src="assets/splash.png" alt="quilt-chapel: cells are inherently parallel, locales are the runtime" width="800">
 </p>
@@ -15,9 +17,7 @@
 </p>
 
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
-[![version](https://img.shields.io/badge/version-0.1.0-orange.svg)](./chapel.toml)
 [![chapel](https://img.shields.io/badge/language-Chapel-blue.svg)](https://chapel-lang.org)
-[![hpc](https://img.shields.io/badge/HPC-native-red.svg)](#)
 [![locales](https://img.shields.io/badge/distributed--locales-blueviolet.svg)](#)
 
 ---
@@ -30,7 +30,7 @@ Chapel was built for the opposite assumption. Chapel was designed by Cray for th
 
 When you express Quilt in Chapel, the cells don't just have values. They have *homes*. A cell lives on a locale. When its value changes, the change is communicated to the locales that hold the dependents. The reactive engine is not a graph walk — it is a *locale-to-locale* message-passing system.
 
-This repo is the polyformalism port of Quilt to Chapel. The same model, expressed in the language that thinks the most important question about a computation is *where it runs*.
+This repo is the design for a polyformalism port of Quilt to Chapel. The same model, expressed in the language that thinks the most important question about a computation is *where it runs*.
 
 ## ✦ The philosophy
 
@@ -179,7 +179,7 @@ The `sync` variable is a powerful abstraction, but it can lead to deadlocks if y
 
 ## ✦ Deeper understanding
 
-After implementing Quilt in Chapel, the following insights emerge:
+From thinking Quilt through in Chapel, the following insights emerge:
 
 1. **Cells want to be on locales.** The "where" of a cell is a first-class concern. In single-machine languages, it's hidden. In Chapel, it's explicit. The polyformalism insight: *the cell model is distributed; the language choice is whether you admit it*.
 
